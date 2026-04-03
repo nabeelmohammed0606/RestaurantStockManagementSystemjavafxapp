@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.cts.rsmsjavafxapp.AdminLoginController"
+            style="-fx-background-color: linear-gradient(to bottom right, #1a1a2e, #16213e, #0f3460);"
+            prefWidth="1280" prefHeight="720">
+
+    <center>
+        <StackPane alignment="CENTER">
+            <VBox alignment="CENTER" spacing="18" maxWidth="380"
+                  style="-fx-padding: 30;
+                         -fx-background-color: rgba(255,255,255,0.06);
+                         -fx-background-radius: 18;
+                         -fx-border-color: rgba(255,255,255,0.08);
+                         -fx-border-radius: 18;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 16, 0, 0, 3);">
+
+                <VBox alignment="CENTER" spacing="4">
+                    <Label text="Admin Login"
+                           style="-fx-font-size: 26px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: white;
+                                  -fx-font-family: 'Segoe UI';" />
+                    <Label text="Sign in to access the admin dashboard"
+                           style="-fx-font-size: 12px;
+                                  -fx-text-fill: rgba(255,255,255,0.55);
+                                  -fx-font-family: 'Segoe UI';" />
+                </VBox>
+
+                <Region prefHeight="5" />
+
+                <TextField fx:id="usernameField" promptText="Username"
+                           maxWidth="320" prefHeight="42"
+                           style="-fx-background-color: rgba(255,255,255,0.08);
+                                  -fx-text-fill: white;
+                                  -fx-prompt-text-fill: rgba(255,255,255,0.4);
+                                  -fx-font-size: 14px;
+                                  -fx-font-family: 'Segoe UI';
+                                  -fx-background-radius: 10;
+                                  -fx-border-color: rgba(255,255,255,0.10);
+                                  -fx-border-radius: 10;
+                                  -fx-padding: 0 12 0 12;" />
+
+                <PasswordField fx:id="passwordField" promptText="Password"
+                               maxWidth="320" prefHeight="42"
+                               style="-fx-background-color: rgba(255,255,255,0.08);
+                                      -fx-text-fill: white;
+                                      -fx-prompt-text-fill: rgba(255,255,255,0.4);
+                                      -fx-font-size: 14px;
+                                      -fx-font-family: 'Segoe UI';
+                                      -fx-background-radius: 10;
+                                      -fx-border-color: rgba(255,255,255,0.10);
+                                      -fx-border-radius: 10;
+                                      -fx-padding: 0 12 0 12;" />
+
+                <Button text="Login" onAction="#login"
+                        maxWidth="320" prefWidth="320" prefHeight="44"
+                        style="-fx-background-color: linear-gradient(to right, #e94560, #c62a40);
+                               -fx-text-fill: white;
+                               -fx-font-size: 15px;
+                               -fx-font-weight: bold;
+                               -fx-font-family: 'Segoe UI';
+                               -fx-background-radius: 10;
+                               -fx-cursor: hand;
+                               -fx-effect: dropshadow(gaussian, rgba(233,69,96,0.35), 10, 0, 0, 2);" />
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>

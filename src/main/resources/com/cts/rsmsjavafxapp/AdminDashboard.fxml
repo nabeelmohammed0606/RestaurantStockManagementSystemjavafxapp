@@ -1,0 +1,208 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.cts.rsmsjavafxapp.AdminDashboardController"
+            style="-fx-background-color: linear-gradient(to bottom right, #1a1a2e, #16213e, #0f3460);"
+            prefWidth="1280" prefHeight="720">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="10"
+              style="-fx-padding: 18 24 18 24;
+                     -fx-background-color: rgba(255,255,255,0.05);
+                     -fx-border-color: transparent transparent rgba(255,255,255,0.06) transparent;">
+            <VBox spacing="2">
+                <Label text="Admin Panel"
+                       style="-fx-font-size: 24px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: white;
+                              -fx-font-family: 'Segoe UI';" />
+                <Label text="Manage meals, stock, inventory, ingredients, and updates"
+                       style="-fx-font-size: 12px;
+                              -fx-text-fill: rgba(255,255,255,0.55);
+                              -fx-font-family: 'Segoe UI';" />
+            </VBox>
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane style="-fx-padding: 30;">
+            <VBox spacing="18" alignment="CENTER">
+                <GridPane alignment="CENTER" hgap="18" vgap="18" maxWidth="760">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="50" />
+                    </columnConstraints>
+
+                    <VBox GridPane.rowIndex="0" GridPane.columnIndex="0"
+                          alignment="CENTER" spacing="14" prefHeight="180" maxWidth="340"
+                          style="-fx-padding: 22;
+                                 -fx-background-color: rgba(255,255,255,0.06);
+                                 -fx-background-radius: 18;
+                                 -fx-border-color: rgba(255,255,255,0.08);
+                                 -fx-border-radius: 18;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 14, 0, 0, 3);">
+                        <Label text="Add Meal"
+                               style="-fx-font-size: 22px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: white;
+                                      -fx-font-family: 'Segoe UI';" />
+                        <Label text="Create and add new meals to the menu"
+                               wrapText="true"
+                               textAlignment="CENTER"
+                               style="-fx-font-size: 12px;
+                                      -fx-text-fill: rgba(255,255,255,0.55);
+                                      -fx-font-family: 'Segoe UI';" />
+                        <Region VBox.vgrow="ALWAYS" />
+                        <Button text="Open" onAction="#goToAddMeal"
+                                prefWidth="220" prefHeight="42"
+                                style="-fx-background-color: rgba(255,255,255,0.08);
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 14px;
+                                       -fx-font-weight: bold;
+                                       -fx-font-family: 'Segoe UI';
+                                       -fx-background-radius: 10;
+                                       -fx-border-color: rgba(255,255,255,0.10);
+                                       -fx-border-radius: 10;
+                                       -fx-cursor: hand;" />
+                    </VBox>
+
+                    <VBox GridPane.rowIndex="0" GridPane.columnIndex="1"
+                          alignment="CENTER" spacing="14" prefHeight="180" maxWidth="340"
+                          style="-fx-padding: 22;
+                                 -fx-background-color: rgba(255,255,255,0.06);
+                                 -fx-background-radius: 18;
+                                 -fx-border-color: rgba(255,255,255,0.08);
+                                 -fx-border-radius: 18;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 14, 0, 0, 3);">
+                        <Label text="Stock Reports"
+                               style="-fx-font-size: 22px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: white;
+                                      -fx-font-family: 'Segoe UI';" />
+                        <Label text="Review stock levels and supply reporting"
+                               wrapText="true"
+                               textAlignment="CENTER"
+                               style="-fx-font-size: 12px;
+                                      -fx-text-fill: rgba(255,255,255,0.55);
+                                      -fx-font-family: 'Segoe UI';" />
+                        <Region VBox.vgrow="ALWAYS" />
+                        <Button text="Open" onAction="#goToStock"
+                                prefWidth="220" prefHeight="42"
+                                style="-fx-background-color: rgba(255,255,255,0.08);
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 14px;
+                                       -fx-font-weight: bold;
+                                       -fx-font-family: 'Segoe UI';
+                                       -fx-background-radius: 10;
+                                       -fx-border-color: rgba(255,255,255,0.10);
+                                       -fx-border-radius: 10;
+                                       -fx-cursor: hand;" />
+                    </VBox>
+
+                    <VBox GridPane.rowIndex="1" GridPane.columnIndex="0"
+                          alignment="CENTER" spacing="14" prefHeight="180" maxWidth="340"
+                          style="-fx-padding: 22;
+                                 -fx-background-color: rgba(255,255,255,0.06);
+                                 -fx-background-radius: 18;
+                                 -fx-border-color: rgba(255,255,255,0.08);
+                                 -fx-border-radius: 18;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 14, 0, 0, 3);">
+                        <Label text="Inventory Table"
+                               style="-fx-font-size: 22px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: white;
+                                      -fx-font-family: 'Segoe UI';" />
+                        <Label text="Browse and manage registered inventory items"
+                               wrapText="true"
+                               textAlignment="CENTER"
+                               style="-fx-font-size: 12px;
+                                      -fx-text-fill: rgba(255,255,255,0.55);
+                                      -fx-font-family: 'Segoe UI';" />
+                        <Region VBox.vgrow="ALWAYS" />
+                        <Button text="Open" onAction="#goToInventory"
+                                prefWidth="220" prefHeight="42"
+                                style="-fx-background-color: rgba(255,255,255,0.08);
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 14px;
+                                       -fx-font-weight: bold;
+                                       -fx-font-family: 'Segoe UI';
+                                       -fx-background-radius: 10;
+                                       -fx-border-color: rgba(255,255,255,0.10);
+                                       -fx-border-radius: 10;
+                                       -fx-cursor: hand;" />
+                    </VBox>
+
+                    <VBox GridPane.rowIndex="1" GridPane.columnIndex="1"
+                          alignment="CENTER" spacing="14" prefHeight="180" maxWidth="340"
+                          style="-fx-padding: 22;
+                                 -fx-background-color: rgba(255,255,255,0.06);
+                                 -fx-background-radius: 18;
+                                 -fx-border-color: rgba(255,255,255,0.08);
+                                 -fx-border-radius: 18;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 14, 0, 0, 3);">
+                        <Label text="Register Ingredient"
+                               style="-fx-font-size: 22px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: white;
+                                      -fx-font-family: 'Segoe UI';" />
+                        <Label text="Add new ingredients and items into the system"
+                               wrapText="true"
+                               textAlignment="CENTER"
+                               style="-fx-font-size: 12px;
+                                      -fx-text-fill: rgba(255,255,255,0.55);
+                                      -fx-font-family: 'Segoe UI';" />
+                        <Region VBox.vgrow="ALWAYS" />
+                        <Button text="Open" onAction="#goToRegisterItem"
+                                prefWidth="220" prefHeight="42"
+                                style="-fx-background-color: linear-gradient(to right, #e94560, #c62a40);
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 14px;
+                                       -fx-font-weight: bold;
+                                       -fx-font-family: 'Segoe UI';
+                                       -fx-background-radius: 10;
+                                       -fx-cursor: hand;
+                                       -fx-effect: dropshadow(gaussian, rgba(233,69,96,0.35), 10, 0, 0, 2);" />
+                    </VBox>
+                </GridPane>
+
+                <HBox alignment="CENTER">
+                    <VBox alignment="CENTER" spacing="14" prefHeight="170" maxWidth="698"
+                          style="-fx-padding: 22;
+                                 -fx-background-color: rgba(255,255,255,0.06);
+                                 -fx-background-radius: 18;
+                                 -fx-border-color: rgba(255,255,255,0.08);
+                                 -fx-border-radius: 18;
+                                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 14, 0, 0, 3);">
+                        <Label text="Update Item"
+                               style="-fx-font-size: 22px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: white;
+                                      -fx-font-family: 'Segoe UI';" />
+                        <Label text="Add stock to an existing inventory item and update item details"
+                               wrapText="true"
+                               textAlignment="CENTER"
+                               style="-fx-font-size: 12px;
+                                      -fx-text-fill: rgba(255,255,255,0.55);
+                                      -fx-font-family: 'Segoe UI';" />
+                        <Button text="Open" onAction="#goToUpdateItem"
+                                prefWidth="220" prefHeight="42"
+                                style="-fx-background-color: rgba(255,255,255,0.08);
+                                       -fx-text-fill: white;
+                                       -fx-font-size: 14px;
+                                       -fx-font-weight: bold;
+                                       -fx-font-family: 'Segoe UI';
+                                       -fx-background-radius: 10;
+                                       -fx-border-color: rgba(255,255,255,0.10);
+                                       -fx-border-radius: 10;
+                                       -fx-cursor: hand;" />
+                    </VBox>
+                </HBox>
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>

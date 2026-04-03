@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.cts.rsmsjavafxapp.AddMealController"
+            style="-fx-background-color: linear-gradient(to bottom right, #1a1a2e, #16213e, #0f3460);"
+            prefWidth="1280" prefHeight="720">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12"
+              style="-fx-padding: 18 24 18 24;
+                     -fx-background-color: rgba(255,255,255,0.05);
+                     -fx-border-color: transparent transparent rgba(255,255,255,0.06) transparent;">
+            <Button text="Back" onAction="#goToAdminDashboard"
+                    style="-fx-background-color: rgba(255,255,255,0.08);
+                           -fx-text-fill: white;
+                           -fx-font-size: 13px;
+                           -fx-font-weight: bold;
+                           -fx-font-family: 'Segoe UI';
+                           -fx-background-radius: 8;
+                           -fx-border-color: rgba(255,255,255,0.10);
+                           -fx-border-radius: 8;
+                           -fx-cursor: hand;
+                           -fx-padding: 8 16 8 16;" />
+            <VBox spacing="2">
+                <Label text="Add Meal"
+                       style="-fx-font-size: 24px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: white;
+                              -fx-font-family: 'Segoe UI';" />
+                <Label text="Create a new meal and assign its ingredients"
+                       style="-fx-font-size: 12px;
+                              -fx-text-fill: rgba(255,255,255,0.55);
+                              -fx-font-family: 'Segoe UI';" />
+            </VBox>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="18" alignment="CENTER" style="-fx-padding: 28;">
+
+            <VBox spacing="16" HBox.hgrow="ALWAYS" maxWidth="460"
+                  style="-fx-padding: 24;
+                         -fx-background-color: rgba(255,255,255,0.06);
+                         -fx-background-radius: 18;
+                         -fx-border-color: rgba(255,255,255,0.08);
+                         -fx-border-radius: 18;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 14, 0, 0, 3);">
+
+                <Label text="Meal Details"
+                       style="-fx-font-size: 18px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: white;
+                              -fx-font-family: 'Segoe UI';" />
+
+                <TextField fx:id="mealNameField" promptText="Meal Name" prefHeight="42"
+                           style="-fx-background-color: rgba(255,255,255,0.08);
+                                  -fx-text-fill: white;
+                                  -fx-prompt-text-fill: rgba(255,255,255,0.4);
+                                  -fx-font-size: 14px;
+                                  -fx-font-family: 'Segoe UI';
+                                  -fx-background-radius: 10;
+                                  -fx-border-color: rgba(255,255,255,0.10);
+                                  -fx-border-radius: 10;
+                                  -fx-padding: 0 12 0 12;" />
+
+                <TextField fx:id="priceField" promptText="Price" prefHeight="42"
+                           style="-fx-background-color: rgba(255,255,255,0.08);
+                                  -fx-text-fill: white;
+                                  -fx-prompt-text-fill: rgba(255,255,255,0.4);
+                                  -fx-font-size: 14px;
+                                  -fx-font-family: 'Segoe UI';
+                                  -fx-background-radius: 10;
+                                  -fx-border-color: rgba(255,255,255,0.10);
+                                  -fx-border-radius: 10;
+                                  -fx-padding: 0 12 0 12;" />
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <Button text="Save Meal" onAction="#saveMeal"
+                        prefHeight="44" maxWidth="1.7976931348623157E308"
+                        style="-fx-background-color: linear-gradient(to right, #27ae60, #2ecc71);
+                               -fx-text-fill: white;
+                               -fx-font-size: 15px;
+                               -fx-font-weight: bold;
+                               -fx-font-family: 'Segoe UI';
+                               -fx-background-radius: 10;
+                               -fx-cursor: hand;
+                               -fx-effect: dropshadow(gaussian, rgba(39,174,96,0.35), 10, 0, 0, 2);" />
+            </VBox>
+
+            <VBox spacing="16" HBox.hgrow="ALWAYS" maxWidth="560"
+                  style="-fx-padding: 24;
+                         -fx-background-color: rgba(255,255,255,0.06);
+                         -fx-background-radius: 18;
+                         -fx-border-color: rgba(255,255,255,0.08);
+                         -fx-border-radius: 18;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 14, 0, 0, 3);">
+
+                <Label text="Ingredients"
+                       style="-fx-font-size: 18px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: white;
+                              -fx-font-family: 'Segoe UI';" />
+
+                <ComboBox fx:id="itemDropdown" prefHeight="42" maxWidth="1.7976931348623157E308"
+                          style="-fx-background-color: rgba(255,255,255,0.08);
+                                 -fx-text-fill: white;
+                                 -fx-font-size: 14px;
+                                 -fx-font-family: 'Segoe UI';
+                                 -fx-background-radius: 10;
+                                 -fx-border-color: rgba(255,255,255,0.10);
+                                 -fx-border-radius: 10;" />
+
+                <TextField fx:id="quantityField" promptText="Ingredient Quantity" prefHeight="42"
+                           style="-fx-background-color: rgba(255,255,255,0.08);
+                                  -fx-text-fill: white;
+                                  -fx-prompt-text-fill: rgba(255,255,255,0.4);
+                                  -fx-font-size: 14px;
+                                  -fx-font-family: 'Segoe UI';
+                                  -fx-background-radius: 10;
+                                  -fx-border-color: rgba(255,255,255,0.10);
+                                  -fx-border-radius: 10;
+                                  -fx-padding: 0 12 0 12;" />
+
+                <Button text="Add Ingredient" onAction="#addIngredient"
+                        prefHeight="40" maxWidth="1.7976931348623157E308"
+                        style="-fx-background-color: linear-gradient(to right, #e94560, #c62a40);
+                               -fx-text-fill: white;
+                               -fx-font-size: 14px;
+                               -fx-font-weight: bold;
+                               -fx-font-family: 'Segoe UI';
+                               -fx-background-radius: 10;
+                               -fx-cursor: hand;
+                               -fx-effect: dropshadow(gaussian, rgba(233,69,96,0.35), 10, 0, 0, 2);" />
+
+                <ListView fx:id="ingredientList" VBox.vgrow="ALWAYS"
+                          style="-fx-background-color: transparent;
+                                 -fx-control-inner-background: rgba(255,255,255,0.03);
+                                 -fx-border-color: rgba(255,255,255,0.08);
+                                 -fx-border-radius: 12;
+                                 -fx-background-radius: 12;
+                                 -fx-padding: 6;
+                                 -fx-font-size: 13px;
+                                 -fx-text-fill: white;
+                                 -fx-font-family: 'Segoe UI';" />
+            </VBox>
+
+        </HBox>
+    </center>
+
+</BorderPane>

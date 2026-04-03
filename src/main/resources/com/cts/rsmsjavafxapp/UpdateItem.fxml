@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="1280.0" prefHeight="720.0"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.cts.rsmsjavafxapp.UpdateItem"
+            style="-fx-background-color: linear-gradient(to bottom right, #1a1a2e, #16213e, #0f3460);">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12"
+              style="-fx-padding: 18 24 18 24;
+                     -fx-background-color: rgba(255,255,255,0.05);
+                     -fx-border-color: transparent transparent rgba(255,255,255,0.06) transparent;">
+            <Button text="Back" onAction="#goToAdminDashboard"
+                    style="-fx-background-color: rgba(255,255,255,0.08);
+                           -fx-text-fill: white;
+                           -fx-font-size: 13px;
+                           -fx-font-weight: bold;
+                           -fx-font-family: 'Segoe UI';
+                           -fx-background-radius: 8;
+                           -fx-border-color: rgba(255,255,255,0.10);
+                           -fx-border-radius: 8;
+                           -fx-cursor: hand;
+                           -fx-padding: 8 16 8 16;" />
+            <VBox spacing="2">
+                <Label text="Update Item"
+                       style="-fx-font-size: 24px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: white;
+                              -fx-font-family: 'Segoe UI';" />
+                <Label text="Add stock quantity to an existing inventory item"
+                       style="-fx-font-size: 12px;
+                              -fx-text-fill: rgba(255,255,255,0.55);
+                              -fx-font-family: 'Segoe UI';" />
+            </VBox>
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane style="-fx-padding: 30;">
+            <VBox alignment="CENTER" spacing="18" maxWidth="460"
+                  style="-fx-padding: 30;
+                         -fx-background-color: rgba(255,255,255,0.06);
+                         -fx-background-radius: 18;
+                         -fx-border-color: rgba(255,255,255,0.08);
+                         -fx-border-radius: 18;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.35), 16, 0, 0, 3);">
+
+                <GridPane hgap="14" vgap="16" alignment="CENTER">
+                    <columnConstraints>
+                        <ColumnConstraints halignment="RIGHT" minWidth="130" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="240" />
+                    </columnConstraints>
+
+                    <Label text="Item Name" GridPane.rowIndex="0" GridPane.columnIndex="0"
+                           style="-fx-font-size: 14px;
+                                  -fx-text-fill: white;
+                                  -fx-font-family: 'Segoe UI';" />
+                    <TextField fx:id="itemNameField"
+                               GridPane.rowIndex="0" GridPane.columnIndex="1"
+                               prefWidth="240" prefHeight="42"
+                               promptText="Item Name"
+                               style="-fx-background-color: rgba(255,255,255,0.08);
+                                      -fx-text-fill: white;
+                                      -fx-prompt-text-fill: rgba(255,255,255,0.4);
+                                      -fx-font-size: 14px;
+                                      -fx-font-family: 'Segoe UI';
+                                      -fx-background-radius: 10;
+                                      -fx-border-color: rgba(255,255,255,0.10);
+                                      -fx-border-radius: 10;
+                                      -fx-padding: 0 12 0 12;" />
+
+                    <Label text="Item Code" GridPane.rowIndex="1" GridPane.columnIndex="0"
+                           style="-fx-font-size: 14px;
+                                  -fx-text-fill: white;
+                                  -fx-font-family: 'Segoe UI';" />
+                    <TextField fx:id="itemCodeField"
+                               GridPane.rowIndex="1" GridPane.columnIndex="1"
+                               prefWidth="240" prefHeight="42"
+                               promptText="Item Code"
+                               style="-fx-background-color: rgba(255,255,255,0.08);
+                                      -fx-text-fill: white;
+                                      -fx-prompt-text-fill: rgba(255,255,255,0.4);
+                                      -fx-font-size: 14px;
+                                      -fx-font-family: 'Segoe UI';
+                                      -fx-background-radius: 10;
+                                      -fx-border-color: rgba(255,255,255,0.10);
+                                      -fx-border-radius: 10;
+                                      -fx-padding: 0 12 0 12;" />
+
+                    <Label text="Quantity to Add" GridPane.rowIndex="2" GridPane.columnIndex="0"
+                           style="-fx-font-size: 14px;
+                                  -fx-text-fill: white;
+                                  -fx-font-family: 'Segoe UI';" />
+                    <TextField fx:id="quantityField"
+                               GridPane.rowIndex="2" GridPane.columnIndex="1"
+                               prefWidth="240" prefHeight="42"
+                               promptText="Enter quantity to add"
+                               style="-fx-background-color: rgba(255,255,255,0.08);
+                                      -fx-text-fill: white;
+                                      -fx-prompt-text-fill: rgba(255,255,255,0.4);
+                                      -fx-font-size: 14px;
+                                      -fx-font-family: 'Segoe UI';
+                                      -fx-background-radius: 10;
+                                      -fx-border-color: rgba(255,255,255,0.10);
+                                      -fx-border-radius: 10;
+                                      -fx-padding: 0 12 0 12;" />
+                </GridPane>
+
+                <Button text="Add Stock"
+                        onAction="#updateItem"
+                        prefWidth="240" prefHeight="44"
+                        style="-fx-background-color: linear-gradient(to right, #27ae60, #2ecc71);
+                               -fx-text-fill: white;
+                               -fx-font-size: 15px;
+                               -fx-font-weight: bold;
+                               -fx-font-family: 'Segoe UI';
+                               -fx-background-radius: 10;
+                               -fx-cursor: hand;
+                               -fx-effect: dropshadow(gaussian, rgba(39,174,96,0.35), 10, 0, 0, 2);" />
+
+                <Label fx:id="statusLabel"
+                       text=""
+                       wrapText="true"
+                       alignment="CENTER"
+                       style="-fx-font-size: 13px;
+                              -fx-text-fill: rgba(255,255,255,0.7);
+                              -fx-font-family: 'Segoe UI';" />
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="1280.0" prefHeight="720.0"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.cts.rsmsjavafxapp.InventoryTable"
+            style="-fx-background-color: linear-gradient(to bottom right, #1a1a2e, #16213e, #0f3460);">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12"
+              style="-fx-padding: 18 24 18 24;
+                     -fx-background-color: rgba(255,255,255,0.05);
+                     -fx-border-color: transparent transparent rgba(255,255,255,0.06) transparent;">
+            <Button text="Back" onAction="#goToAdminDashboard"
+                    style="-fx-background-color: rgba(255,255,255,0.08);
+                           -fx-text-fill: white;
+                           -fx-font-size: 13px;
+                           -fx-font-weight: bold;
+                           -fx-font-family: 'Segoe UI';
+                           -fx-background-radius: 8;
+                           -fx-border-color: rgba(255,255,255,0.10);
+                           -fx-border-radius: 8;
+                           -fx-cursor: hand;
+                           -fx-padding: 8 16 8 16;" />
+            <VBox spacing="2">
+                <Label text="Inventory Table"
+                       style="-fx-font-size: 24px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: white;
+                              -fx-font-family: 'Segoe UI';" />
+                <Label text="View registered inventory items and stock quantities"
+                       style="-fx-font-size: 12px;
+                              -fx-text-fill: rgba(255,255,255,0.55);
+                              -fx-font-family: 'Segoe UI';" />
+            </VBox>
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane style="-fx-padding: 24;">
+            <VBox spacing="14" maxWidth="1100"
+                  style="-fx-padding: 20;
+                         -fx-background-color: rgba(255,255,255,0.06);
+                         -fx-background-radius: 18;
+                         -fx-border-color: rgba(255,255,255,0.08);
+                         -fx-border-radius: 18;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 14, 0, 0, 3);">
+
+                <HBox alignment="CENTER_LEFT"
+                      style="-fx-padding: 4 4 10 4;">
+                    <Label text="Current Inventory"
+                           style="-fx-font-size: 18px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: white;
+                                  -fx-font-family: 'Segoe UI';" />
+                    <Region HBox.hgrow="ALWAYS" />
+                </HBox>
+
+                <TableView fx:id="tableInventory" VBox.vgrow="ALWAYS"
+                           style="-fx-background-color: transparent;
+                                  -fx-control-inner-background: rgba(255,255,255,0.03);
+                                  -fx-border-color: rgba(255,255,255,0.08);
+                                  -fx-border-radius: 12;
+                                  -fx-background-radius: 12;
+                                  -fx-padding: 6;
+                                  -fx-font-family: 'Segoe UI';
+                                  -fx-text-fill: white;">
+                    <columns>
+                        <TableColumn fx:id="colItemName" text="Item Name" prefWidth="420.0" />
+                        <TableColumn fx:id="colItemCode" text="Item Code" prefWidth="300.0" />
+                        <TableColumn fx:id="colQuantity" text="Quantity" prefWidth="220.0" />
+                    </columns>
+                </TableView>
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>
